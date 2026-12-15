@@ -1,0 +1,4 @@
+Test ID: T03 - Constraint violation
+Expected: Negative duration should be identified as invalid.
+Observed: Synthetic record with duration_seconds = -5 was identified as invalid.
+Result: PASS

@@ -1,0 +1,11 @@
+#!/bin/sh
+
+branch="$(git branch --show-current)"
+
+if [ "$branch" = "main" ]; then
+    echo "ERROR: Direct commits to main are blocked."
+    echo "Create changes in a feature branch and merge through develop."
+    exit 1
+fi
+
+exit 0

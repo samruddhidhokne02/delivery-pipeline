@@ -1,0 +1,4 @@
+"test_id","test_case","expected","observed","pass_fail","evidence"
+"T01","Normal input","24 valid records; no missing values, duplicate run IDs, or invalid durations","24 records; 0 missing values; 0 duplicate run IDs; 0 invalid durations","PASS","evidence/T01-normal-input.txt"
+"T02","Missing or empty input","Empty input should be detected","empty-test-input.csv contains 0 bytes; empty input detected successfully","PASS","evidence/T02-empty-input.txt"
+"T03","Constraint violation","Negative duration should be identified as invalid","Synthetic record with duration_seconds = -5 was identified as invalid","PASS","evidence/T03-constraint-violation.txt"

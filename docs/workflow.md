@@ -48,3 +48,31 @@ This is a local Git simulation. Hosted pull-request approvals and
 
 server-side branch protection are not configured.
 
+
+
+\## Workflow Diagram
+
+
+
+```mermaid
+
+flowchart TD
+
+&#x20;   A\[Create Feature Branch] --> B\[Make Changes]
+
+&#x20;   B --> C\[Test Changes]
+
+&#x20;   C --> D\[Review Changes]
+
+&#x20;   D --> E\[Merge into Develop]
+
+&#x20;   E --> F\[Final Validation]
+
+&#x20;   F --> G\[Merge into Main]
+
+&#x20;   G --> H\[Release Ready]
+
+
+
+
+
