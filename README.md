@@ -147,3 +147,63 @@ The repository workflow was created and tested successfully. Branch management, 
 
 ## 10. Reproducing the Local Hook
 To enable the local protection hook in a fresh clone, copy hooks/pre-commit to .git/hooks/pre-commit. The hook blocks direct commits to main. This is local protection only and is not server-side branch protection.
+
+
+---
+
+## 11. Task 2 – Build CI Tests
+
+### Objective
+To implement automated lint and test gates for the simulated Delivery Pipeline project using GitHub Actions.
+
+### Tools Used
+- Python 3.13
+- Python unittest
+- Ruff 0.12.0
+- GitHub Actions
+- Windows PowerShell
+
+### CI Configuration
+The CI workflow is stored in `.github/workflows/ci.yml`.
+
+It contains two independent jobs:
+
+1. **Lint Gate:** Runs Ruff to check Python code quality.
+2. **Test Gate:** Runs automated unit tests using Python unittest.
+
+The workflow is configured to run on pushes to main, develop, and feature branches, and on pull requests targeting main or develop.
+
+### Automated Validation Cases
+
+| Test ID | Test Case | Expected Result |
+|---|---|---|
+| T01 | Normal input | 24 records accepted |
+| T02 | Empty input | Input rejected with clear error |
+| T03 | Negative duration | Invalid duration rejected |
+
+### Test Results
+- Automated tests: 3/3 passed.
+- Ruff lint check: Passed.
+- Evidence: `evidence/T2-lint-check.txt`
+- Test evidence: `evidence/T2-automated-tests.txt`
+
+### Assumptions
+- The supplied practice data is synthetic.
+- Original CSV data is not modified.
+- `duration_seconds` must be a non-negative integer.
+- Run IDs must be unique.
+- CSV column names must match the expected schema.
+- Version and other field values are checked for missing values; additional allowed-value rules are not assumed without a data dictionary.
+
+### Limitations
+- CI workflow has been created but its hosted GitHub Actions execution must still be verified.
+- Tests use the supplied local sample files.
+- No production systems or real credentials are used.
+- The project demonstrates a simulated delivery pipeline.
+
+### Reproduction Steps
+1. Install Python 3.13.
+2. Install Ruff using `python -m pip install ruff`.
+3. Run lint checks using `ruff check .`.
+4. Run automated tests using `python -m unittest discover -s tests -v`.
+5. Push changes to GitHub to trigger the configured CI workflow.
