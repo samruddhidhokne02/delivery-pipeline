@@ -196,7 +196,8 @@ The workflow is configured to run on pushes to main, develop, and feature branch
 - Version and other field values are checked for missing values; additional allowed-value rules are not assumed without a data dictionary.
 
 ### Limitations
-- CI workflow has been created but its hosted GitHub Actions execution must still be verified.
+- GitHub Actions hosted workflow run #1 completed successfully. Both Lint Gate and Test Gate passed.
+  Evidence: `evidence/T2-github-actions-success.png`.
 - Tests use the supplied local sample files.
 - No production systems or real credentials are used.
 - The project demonstrates a simulated delivery pipeline.
