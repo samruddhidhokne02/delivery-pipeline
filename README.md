@@ -208,3 +208,34 @@ The workflow is configured to run on pushes to main, develop, and feature branch
 3. Run lint checks using `ruff check .`.
 4. Run automated tests using `python -m unittest discover -s tests -v`.
 5. Push changes to GitHub to trigger the configured CI workflow.
+
+
+## Task 3 – Containerize Demo (SWYNEX DevOps Internship)
+
+### Objective
+Containerize the delivery pipeline CSV validation application using Docker, configure an environment variable, and run the application as a non-root user.
+
+### Tools Used
+- Docker Desktop
+- Docker Engine
+- Python 3.13
+- Windows PowerShell
+- Git and GitHub
+
+### Files Created
+- `Dockerfile` – Defines the Docker image and non-root user.
+- `app.py` – Reads and validates CSV input.
+- `evidence/T3-container-validation.txt` – Records observed validation results.
+
+### Docker Configuration
+- Base image: `python:3.13-slim`
+- Working directory: `/app`
+- Non-root user: `appuser`
+- User ID: `10001`
+- Environment variable: `INPUT_FILE`
+- Default input: `/app/data/working-data.csv`
+
+### Build Docker Image
+
+```powershell
+docker build -t delivery-pipeline-demo:task3 .

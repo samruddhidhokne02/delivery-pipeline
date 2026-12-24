@@ -1,0 +1,35 @@
+SWYNEX DEVOPS INTERNSHIP - TASK 3
+Containerize Demo - Validation Evidence
+
+Docker Image: delivery-pipeline-demo:task3
+Image ID: df600d8333f4
+
+TEST 1: Normal Input
+Command: docker run --rm delivery-pipeline-demo:task3
+Expected: 24 records validated successfully.
+Observed: SUCCESS: 24 records validated.
+Result: PASS
+
+TEST 2: Empty Input
+Command: docker run --rm -e INPUT_FILE=/app/validation/empty-test-input.csv delivery-pipeline-demo:task3
+Expected: Empty input should be rejected.
+Observed: ERROR: Input file is empty.
+Result: PASS
+
+TEST 3: Constraint Violation
+Command: docker run --rm -e INPUT_FILE=/app/validation/constraint-test-input.csv delivery-pipeline-demo:task3
+Expected: Negative duration should be rejected.
+Observed: ERROR: Negative duration at row 2.
+Result: PASS
+
+NON-ROOT VERIFICATION
+Observed UID: 10001
+Expected: UID must not be 0.
+Result: PASS
+
+ENVIRONMENT CONFIGURATION
+Variable: INPUT_FILE
+Default: /app/data/working-data.csv
+Override: Successfully used test CSV paths through docker run -e.
+
+Note: All observations above are from actual Docker terminal output.
