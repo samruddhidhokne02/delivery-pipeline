@@ -239,3 +239,46 @@ Containerize the delivery pipeline CSV validation application using Docker, conf
 
 ```powershell
 docker build -t delivery-pipeline-demo:task3 .
+
+
+
+
+## Task 4 - Validate Deployment and Rollback
+
+### Objective
+Demonstrate a deployment failure and rollback to the previous stable version in a local simulated environment.
+
+### Tools Used
+- Windows PowerShell
+- Git and GitHub
+- Docker Desktop (for CSV validation tests)
+
+### Deployment Simulation
+- Version 1.0 was configured as healthy.
+- Version 2.0 was configured with a synthetic unhealthy status.
+- The health check detected the Version 2.0 failure.
+- Rollback restored the active version to 1.0.
+- Final health verification confirmed that Version 1.0 was healthy.
+
+### Validation Tests
+Three validation cases were executed:
+- T01: Normal CSV input - 24 records validated.
+- T02: Empty input - rejected with an error.
+- T03: Negative duration - rejected with an error.
+
+### Evidence Files
+- `deployment/version-1/app-status.json`
+- `deployment/version-2/app-status.json`
+- `deployment/active-version.txt`
+- `deployment/logs/rollback.log`
+- `deployment/logs/T4-rollback-evidence.txt`
+- `validation/validation-template.csv`
+
+### Assumptions
+- The practice data is fictional.
+- Version 1.0 represents the previous stable version.
+- Version 2.0 represents a simulated deployment failure.
+- All deployment and rollback operations are performed locally.
+
+### Limitations
+This is a file-based rollback simulation. It does not use a real deployment platform, production server, live traffic, or a deployment orchestrator.

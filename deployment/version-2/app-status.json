@@ -1,0 +1,6 @@
+{
+  "application": "Delivery Pipeline",
+  "version": "2.0",
+  "status": "unhealthy",
+  "message": "Synthetic deployment failure for rollback demonstration."
+}

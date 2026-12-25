@@ -1,0 +1,6 @@
+{
+  "application": "Delivery Pipeline",
+  "version": "1.0",
+  "status": "healthy",
+  "message": "Version 1 deployment is running successfully."
+}

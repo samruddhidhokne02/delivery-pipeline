@@ -1,0 +1,29 @@
+TASK 4 - DEPLOYMENT AND ROLLBACK EVIDENCE
+Project: Delivery Pipeline (Simulated)
+Environment: Local Windows PowerShell
+
+TEST 1 - Initial Deployment
+Version: 1.0
+Expected: Healthy
+Observed: healthy
+Result: PASS
+
+TEST 2 - New Deployment
+Version: 2.0
+Expected: Health check failure detected
+Observed: DEPLOYMENT FAILED - Health check unsuccessful
+Result: PASS
+
+TEST 3 - Rollback
+Expected: Restore previous stable version 1.0
+Observed: Active version restored to 1.0
+Result: PASS
+
+FINAL HEALTH VERIFICATION
+Active Version: 1.0
+Health Status: healthy
+Result: PASS
+
+Rollback log: deployment/logs/rollback.log
+
+Note: This is a local file-based rollback simulation, not a production deployment.

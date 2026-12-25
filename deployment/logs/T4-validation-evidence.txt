@@ -1,0 +1,21 @@
+TASK 4 - CSV VALIDATION EVIDENCE
+
+T01 - Normal Input
+Command: docker run --rm -e INPUT_FILE=/app/data/practice-data.csv delivery-pipeline-demo:task3
+Observed: SUCCESS: 24 records validated.
+Expected: Normal input should be accepted.
+Result: PASS
+
+T02 - Empty Input
+Command: docker run --rm -e INPUT_FILE=/app/validation/empty-test-input.csv delivery-pipeline-demo:task3
+Observed: ERROR: Input file is empty.
+Expected: Empty input should be rejected.
+Result: PASS
+
+T03 - Constraint Violation
+Command: docker run --rm -e INPUT_FILE=/app/validation/constraint-test-input.csv delivery-pipeline-demo:task3
+Observed: ERROR: Negative duration at row 2.
+Expected: Negative duration should be rejected.
+Result: PASS
+
+Note: These are local Docker validation tests using fictional practice data.

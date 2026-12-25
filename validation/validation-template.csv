@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,24 records validated,24 records validated,PASS,Docker normal input output
+T02,Missing or empty input,Empty input rejected,ERROR: Input file is empty,PASS,Docker empty input output
+T03,Constraint violation,Negative duration rejected,ERROR: Negative duration at row 2,PASS,Docker constraint test output
